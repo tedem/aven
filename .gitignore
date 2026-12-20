@@ -1,0 +1,9 @@
+.DS_Store
+node_modules
+
+# Built on this computer
+/apple-terminal/aven
+*.vsix
+
+# Copies of personal settings, made by install.sh
+/backup/

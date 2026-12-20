@@ -1,0 +1,28 @@
+{
+  "name": "aven",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A quiet aqua theme with light and dark modes for Apple Terminal and Visual Studio Code",
+  "homepage": "https://github.com/tedem/aven#readme",
+  "bugs": "https://github.com/tedem/aven/issues",
+  "license": "MIT",
+  "author": "tedem - Medet Erdal (https://tedem.dev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tedem/aven.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "test": "node --test",
+    "images": "node .github/assets/source/banner.mjs",
+    "prepare": "limon install"
+  },
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "devDependencies": {
+    "@tedem/limon": "^0.3.0"
+  }
+}

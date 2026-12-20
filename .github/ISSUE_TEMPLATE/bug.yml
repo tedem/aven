@@ -1,0 +1,42 @@
+name: Something looks or works wrong
+description: A color that is hard to read, or a command or script that fails.
+labels: [bug]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Apple Terminal
+        - Visual Studio Code
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Light
+        - Dark
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: A picture helps. Look it over first for anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Aven, macOS or your system, and the app.
+      placeholder: Aven 0.1.0, macOS 27.3, VS Code 1.130

@@ -1,0 +1,17 @@
+{
+  "name": "aven",
+  "displayName": "Aven",
+  "description": "A quiet aqua theme with light and dark modes.",
+  "version": "0.0.0",
+  "publisher": "tedem",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/tedem/aven.git", "directory": "vscode" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Aven Light", "uiTheme": "vs", "path": "./themes/aven-light.json" },
+      { "label": "Aven Dark", "uiTheme": "vs-dark", "path": "./themes/aven-dark.json" }
+    ]
+  }
+}

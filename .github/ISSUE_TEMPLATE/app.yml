@@ -1,0 +1,16 @@
+name: Aven for another app
+description: Ask for the theme in an app it does not support yet.
+labels: [enhancement]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      placeholder: Ghostty
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: How its themes are made
+      description: A link to the documentation, if there is one.
