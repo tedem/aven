@@ -145,3 +145,5 @@ gh release create v0.2.0 vscode/aven.vsix --verify-tag --title "v0.2.0" --notes-
 ```
 
 The notes are the entries of `CHANGELOG.md` for that version, followed by the "Full Changelog" link.
+
+Then upload the same `vscode/aven.vsix` to the [Marketplace](https://marketplace.visualstudio.com/manage), with Update in the menu of the extension. Microsoft checks it for a few minutes before it goes live.
