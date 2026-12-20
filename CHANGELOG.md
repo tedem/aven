@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
 ### Fixed
 
 - Visual Studio Code: the line between a button and its arrow, such as Disable in the Extensions view, can be seen.
@@ -29,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.
 - Visual Studio Code: the Aven Light and Aven Dark color themes.
 
-[Unreleased]: https://github.com/tedem/aven/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tedem/aven/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/tedem/aven/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tedem/aven/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tedem/aven/releases/tag/v0.1.0
