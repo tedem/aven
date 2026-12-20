@@ -19,7 +19,7 @@ There is no CI: these checks run on your computer only.
 - `npm run build`: writes the generated files and `vscode/aven.vsix`.
 - `npm run check`: says which generated files do not match `palette.json`, and changes nothing.
 - `npm test`: the colors, their contrast, and whether the scripts can be read and compiled.
-- `npm run images`: draws the banner and the social preview again. It needs Google Chrome on a Mac.
+- `npm run images`: draws the banner, the social preview and the icon of the VS Code extension again. It needs Google Chrome on a Mac.
 
 ## Project structure
 
@@ -37,9 +37,10 @@ apple-terminal/
   apply.applescript      Gives open windows the profile of the current mode
 vscode/
   package.json           The extension
+  icon.png               Its icon
   themes/*.json        * The color themes
 test/aven.test.js        The tests
-.github/assets/          The banner and the social preview; `source/banner.mjs` draws them
+.github/assets/          The banner and the social preview; `source/banner.mjs` draws them and the icon
 backup/                  Copies of your own settings, made by install.sh; not in the repository
 ```
 

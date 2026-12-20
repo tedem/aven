@@ -11,7 +11,7 @@ export default defineConfig({
         2,
         'always',
         {
-          app: ['palette.json', 'build.mjs', 'apple-terminal/**', 'vscode/themes/**', 'vscode/package.json'],
+          app: ['palette.json', 'build.mjs', 'apple-terminal/**', 'vscode/themes/**', 'vscode/package.json', 'vscode/icon.png'],
           tests: ['test/**'],
           build: ['package.json', 'package-lock.json', 'vscode/package.json', 'CHANGELOG.md', '.gitattributes'],
           docs: ['**/*.md'],
