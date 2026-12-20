@@ -45,8 +45,8 @@
     "purple": "#d3a9e0",
     "tones": ["#7fe0cc", "#5bb5a4", "#3f877a", "#2a5c54", "#1d3b36"],
     "ansi": {
-      "black": "#2c3231", "red": "#ff8d85", "green": "#a3d98f", "yellow": "#ecc77a",
-      "blue": "#8fc1ee", "magenta": "#d3a9e0", "cyan": "#7fe0cc", "white": "#cdd5d3",
+      "black": "#121414", "red": "#d0574f", "green": "#548b42", "yellow": "#ecc77a",
+      "blue": "#3e82c2", "magenta": "#d3a9e0", "cyan": "#7fe0cc", "white": "#f4f8f7",
       "brightBlack": "#87918f", "brightRed": "#ffaaa3", "brightGreen": "#bce6ab", "brightYellow": "#f4d89b",
       "brightBlue": "#add2f5", "brightMagenta": "#e2c3eb", "brightCyan": "#a6eedf", "brightWhite": "#f4f8f7"
     }

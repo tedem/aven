@@ -47,6 +47,17 @@ test('text is readable where it is shown', () => {
   }
 })
 
+test('terminal labels can be read, and so can text in their colors', () => {
+  for (const [name, { ansi, background }] of modes) {
+    for (const color of ['red', 'green', 'blue']) {
+      const label = contrast(ansi.white, ansi[color])
+      assert.ok(label >= 3.7, `${name}: white on ${color} is ${label.toFixed(2)}, below 3.7`)
+      const text = contrast(ansi[color], background)
+      assert.ok(text >= 4.5, `${name}: ${color} on the background is ${text.toFixed(2)}, below 4.5`)
+    }
+  }
+})
+
 test('the line in a split button shows on both kinds of button', () => {
   for (const mode of ['light', 'dark']) {
     const { colors } = json(`vscode/themes/aven-${mode}.json`)
