@@ -6,7 +6,7 @@
   "publisher": "tedem",
   "license": "MIT",
   "icon": "icon.png",
-  "galleryBanner": { "color": "#08776a", "theme": "dark" },
+  "galleryBanner": { "color": "#057869", "theme": "dark" },
   "homepage": "https://github.com/tedem/aven#readme",
   "bugs": { "url": "https://github.com/tedem/aven/issues" },
   "repository": { "type": "git", "url": "https://github.com/tedem/aven.git", "directory": "vscode" },
