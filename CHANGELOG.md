@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Visual Studio Code: the line between a button and its arrow, such as Disable in the Extensions view, can be seen.
+- Visual Studio Code: buttons in toolbars, search options, the status bar and dragged files turn aqua, not the gray and blue of the default theme.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added
