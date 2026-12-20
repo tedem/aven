@@ -55,11 +55,13 @@ To go back to your previous profile and prompt:
 
 ## Visual Studio Code
 
-Aven is not in the Marketplace yet. Download `aven.vsix` from the [latest release](https://github.com/tedem/aven/releases/latest) and install it from the folder it is in:
+Install [Aven from the Marketplace](https://marketplace.visualstudio.com/items?itemName=tedem.aven), or search for "Aven" in the Extensions view. From a terminal:
 
 ```bash
-code --install-extension aven.vsix
+code --install-extension tedem.aven
 ```
+
+The same package, `aven.vsix`, is in each [release](https://github.com/tedem/aven/releases/latest).
 
 Then follow the system appearance in your settings:
 
