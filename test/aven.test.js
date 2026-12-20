@@ -47,6 +47,17 @@ test('text is readable where it is shown', () => {
   }
 })
 
+test('the line in a split button shows on both kinds of button', () => {
+  for (const mode of ['light', 'dark']) {
+    const { colors } = json(`vscode/themes/aven-${mode}.json`)
+    for (const button of ['button.background', 'button.secondaryBackground']) {
+      const ratio = contrast(colors['button.separator'], colors[button])
+      assert.ok(ratio >= 1.8, `${mode}: the line on ${button} is ${ratio.toFixed(2)}, below 1.8`)
+    }
+    assert.ok(contrast(colors['button.secondaryForeground'], colors['button.secondaryHoverBackground']) >= 4.5)
+  }
+})
+
 test('VS Code lists the themes that are built', () => {
   const { contributes, version } = json('vscode/package.json')
   for (const { label, path } of contributes.themes) {

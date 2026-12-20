@@ -16,7 +16,16 @@ const json = (file, data) => outputs.set(file, JSON.stringify(data, null, 2) + '
 
 const none = '#00000000'
 
+// A solid color between two others; share is how much of the second.
+const mix = (a, b, share) =>
+  '#' + [1, 3, 5].map((i) => {
+    const [x, y] = [a, b].map((color) => parseInt(color.slice(i, i + 2), 16))
+    return Math.round(x + (y - x) * share).toString(16).padStart(2, '0')
+  }).join('')
+
 function workbench(c) {
+  // One separator serves buttons on the accent and on the selection, so it lies between them.
+  const separator = mix(c.selection, c.accent, 0.55)
   const colors = {
     foreground: c.text,
     descriptionForeground: c.muted,
@@ -42,7 +51,11 @@ function workbench(c) {
     'button.hoverBackground': c.accent + 'e6',
     'button.secondaryBackground': c.selection,
     'button.secondaryForeground': c.text,
-    'button.secondaryHoverBackground': c.selection + 'cc',
+    'button.secondaryHoverBackground': mix(c.selection, c.accent, 0.15),
+    'button.separator': separator,
+    'extensionButton.separator': separator,
+    'toolbar.hoverBackground': c.cursor + '33',
+    'toolbar.activeBackground': c.cursor + '4d',
     'checkbox.background': c.background,
     'checkbox.foreground': c.accent,
     'checkbox.border': c.border,
@@ -57,6 +70,7 @@ function workbench(c) {
     'inputOption.activeBackground': c.selection,
     'inputOption.activeForeground': c.text,
     'inputOption.activeBorder': c.cursor,
+    'inputOption.hoverBackground': c.cursor + '33',
     'inputValidation.errorBackground': c.surface,
     'inputValidation.errorBorder': c.red,
     'inputValidation.warningBackground': c.surface,
@@ -81,6 +95,7 @@ function workbench(c) {
     'list.focusForeground': c.text,
     'list.focusOutline': none,
     'list.hoverBackground': c.selection + '55',
+    'list.dropBackground': c.cursor + '33',
     'list.highlightForeground': c.accent,
     'list.errorForeground': c.red,
     'list.warningForeground': c.yellow,
@@ -123,6 +138,8 @@ function workbench(c) {
     'statusBar.debuggingBackground': c.selection,
     'statusBar.debuggingForeground': c.text,
     'statusBarItem.hoverBackground': c.selection,
+    'statusBarItem.activeBackground': c.cursor + '4d',
+    'statusBarItem.compactHoverBackground': c.cursor + '33',
     'statusBarItem.remoteBackground': c.surface,
     'statusBarItem.remoteForeground': c.accent,
     'statusBarItem.errorBackground': c.surface,
