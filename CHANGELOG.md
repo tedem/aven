@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Light mode: black text on yellow labels in the terminal, such as WARN in Laravel, can be read.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added

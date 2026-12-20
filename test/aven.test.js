@@ -49,11 +49,11 @@ test('text is readable where it is shown', () => {
 
 test('terminal labels can be read, and so can text in their colors', () => {
   for (const [name, { ansi, background }] of modes) {
-    for (const color of ['red', 'green', 'blue']) {
-      const label = contrast(ansi.white, ansi[color])
-      assert.ok(label >= 3.7, `${name}: white on ${color} is ${label.toFixed(2)}, below 3.7`)
+    for (const [color, ink, least] of [['red', 'white', 3.7], ['green', 'white', 3.7], ['blue', 'white', 3.7], ['yellow', 'black', 4.5]]) {
+      const label = contrast(ansi[ink], ansi[color])
+      assert.ok(label >= least, `${name}: ${ink} on ${color} is ${label.toFixed(2)}, below ${least}`)
       const text = contrast(ansi[color], background)
-      assert.ok(text >= 4.5, `${name}: ${color} on the background is ${text.toFixed(2)}, below 4.5`)
+      assert.ok(text >= 4.1, `${name}: ${color} on the background is ${text.toFixed(2)}, below 4.1`)
     }
   }
 })

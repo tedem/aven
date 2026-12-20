@@ -20,7 +20,7 @@
     "lavender": "#5a58b5",
     "tones": ["#08776a", "#2a9d8b", "#5cc4b2", "#97dccf", "#cdeee7"],
     "ansi": {
-      "black": "#222928", "red": "#b9342e", "green": "#3b7a25", "yellow": "#8a5d00",
+      "black": "#000000", "red": "#b9342e", "green": "#3b7a25", "yellow": "#9a7202",
       "blue": "#2864a8", "magenta": "#8a4799", "cyan": "#08776a", "white": "#d5dddb",
       "brightBlack": "#62706d", "brightRed": "#c23a33", "brightGreen": "#3a7f22", "brightYellow": "#8f6100",
       "brightBlue": "#2b6bb3", "brightMagenta": "#94509f", "brightCyan": "#097d6f", "brightWhite": "#7a8784"
