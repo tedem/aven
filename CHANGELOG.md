@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 
 - Visual Studio Code: an icon, an A made of lines of code in the colors of the theme.
@@ -22,5 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.
 - Visual Studio Code: the Aven Light and Aven Dark color themes.
 
-[Unreleased]: https://github.com/tedem/aven/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tedem/aven/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/tedem/aven/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tedem/aven/releases/tag/v0.1.0
