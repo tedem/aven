@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 
 - Apple Terminal: the Aven Light and Aven Dark profiles, which follow the appearance of macOS at once, in open windows too.
@@ -16,4 +18,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.
 - Visual Studio Code: the Aven Light and Aven Dark color themes.
 
-[Unreleased]: https://github.com/tedem/aven/commits/main
+[Unreleased]: https://github.com/tedem/aven/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/tedem/aven/releases/tag/v0.1.0
