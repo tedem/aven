@@ -101,8 +101,8 @@ _aven_precmd() {
   _aven_sync_mode
 
   if (( code )); then
-    arrow=red
-    right="%F{red}✗ $code%f"
+    arrow=9
+    right="%F{9}✗ $code%f"
   fi
   if (( took >= 2 )); then
     if (( took >= 60 )); then
@@ -117,8 +117,8 @@ _aven_precmd() {
   _aven_git
   psvar=("${REPLY%|*}" "${REPLY##*|}")
   PROMPT='%B%F{cyan}%1~%f%b '
-  [[ -n $psvar[1] ]] && PROMPT+='%F{blue}%1v%f '
-  (( psvar[2] )) && PROMPT+='%F{yellow}±%2v%f '
+  [[ -n $psvar[1] ]] && PROMPT+='%F{12}%1v%f '
+  (( psvar[2] )) && PROMPT+='%F{11}±%2v%f '
   PROMPT+="%F{$arrow}❯%f "
   RPROMPT=$right
 }
@@ -150,9 +150,9 @@ function gs {
   else
     upstream=$_aven_text[no_upstream]
   fi
-  print -r -- $'\e[34m'"$branch"$'\e[0m  \e[90m'"$upstream"$'\e[0m'
+  print -r -- $'\e[94m'"$branch"$'\e[0m  \e[90m'"$upstream"$'\e[0m'
 
-  changes=$(command git -c color.status.added=green -c color.status.changed=yellow \
+  changes=$(command git -c color.status.added=brightgreen -c color.status.changed=brightyellow \
     -c color.status.untracked=brightblack -c color.status=always status --short "$@") || return
   print -r -- "${changes:-$_aven_text[clean]}"
 }
@@ -184,7 +184,7 @@ function gl {
     (( room >= 20 && ${(m)#subject} > room )) && subject="${subject[1,room-1]}…"
     tail=''
     [[ -n $refs ]] && tail=$'  \e[36m'"$refs"$'\e[0m'
-    print -r -- $'\e[33m'"$hash"$'\e[0m '"$subject"$'  \e[90m'"$age"$'\e[0m'"$tail"
+    print -r -- $'\e[93m'"$hash"$'\e[0m '"$subject"$'  \e[90m'"$age"$'\e[0m'"$tail"
   done
 }
 
@@ -275,7 +275,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
   done
 }
 if (( ${+ZSH_HIGHLIGHT_STYLES} )); then
-  ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
+  ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=9'
   ZSH_HIGHLIGHT_STYLES[path]='none'
-  ZSH_HIGHLIGHT_STYLES[precommand]='fg=green'
+  ZSH_HIGHLIGHT_STYLES[precommand]='fg=10'
 fi

@@ -38,7 +38,7 @@ test('every color is a six-digit hex value', () => {
 
 test('text is readable where it is shown', () => {
   for (const [name, mode] of modes) {
-    for (const color of ['text', 'muted', 'accent', 'red', 'green', 'yellow', 'blue', 'purple', 'lavender']) {
+    for (const color of ['text', 'muted', 'accent', 'red', 'green', 'yellow', 'blue', 'purple', 'orange']) {
       for (const surface of ['background', 'surface', 'line']) {
         const ratio = contrast(mode[color], mode[surface])
         assert.ok(ratio >= 4.5, `${name}: ${color} on ${surface} is ${ratio.toFixed(2)}, below 4.5`)
@@ -54,6 +54,17 @@ test('terminal labels can be read, and so can text in their colors', () => {
       assert.ok(label >= least, `${name}: ${ink} on ${color} is ${label.toFixed(2)}, below ${least}`)
       const text = contrast(ansi[color], background)
       assert.ok(text >= 4.1, `${name}: ${color} on the background is ${text.toFixed(2)}, below 4.1`)
+    }
+  }
+})
+
+test('bright terminal colors are those of the editor', () => {
+  for (const [name, mode] of modes) {
+    for (const [bright, color] of Object.entries({
+      brightRed: 'red', brightGreen: 'green', brightYellow: 'yellow',
+      brightBlue: 'blue', brightMagenta: 'purple', brightCyan: 'accent',
+    })) {
+      assert.equal(mode.ansi[bright], mode[color], `${name}: ${bright}`)
     }
   }
 })
