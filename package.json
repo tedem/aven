@@ -1,6 +1,6 @@
 {
   "name": "aven",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "A quiet aqua theme with light and dark modes for Apple Terminal and Visual Studio Code",
   "homepage": "https://github.com/tedem/aven#readme",
