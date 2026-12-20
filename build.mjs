@@ -401,10 +401,10 @@ if (process.platform === 'darwin') writeProfiles(join(root, 'apple-terminal'))
 const out = join(root, 'vscode')
 const pkg = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'))
 const stage = mkdtempSync(join(tmpdir(), 'aven-'))
-const files = ['package.json', 'README.md', 'LICENSE', 'themes']
+const files = ['package.json', 'README.md', 'LICENSE', 'icon.png', 'themes']
 for (const file of files) cpSync(join(out, file), join(stage, 'extension', file), { recursive: true })
 writeFileSync(join(stage, '[Content_Types].xml'), `<?xml version="1.0" encoding="utf-8"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension=".json" ContentType="application/json"/><Default Extension=".vsixmanifest" ContentType="text/xml"/><Default Extension=".md" ContentType="text/markdown"/><Override PartName="/extension/LICENSE" ContentType="text/plain"/></Types>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension=".json" ContentType="application/json"/><Default Extension=".vsixmanifest" ContentType="text/xml"/><Default Extension=".md" ContentType="text/markdown"/><Default Extension=".png" ContentType="image/png"/><Override PartName="/extension/LICENSE" ContentType="text/plain"/></Types>
 `)
 writeFileSync(join(stage, 'extension.vsixmanifest'), `<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
@@ -412,14 +412,29 @@ writeFileSync(join(stage, 'extension.vsixmanifest'), `<?xml version="1.0" encodi
     <Identity Language="en-US" Id="${pkg.name}" Version="${pkg.version}" Publisher="${pkg.publisher}"/>
     <DisplayName>${pkg.displayName}</DisplayName>
     <Description xml:space="preserve">${pkg.description}</Description>
-    <Categories>Themes</Categories>
-    <Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="${pkg.engines.vscode}"/></Properties>
+    <Tags>${pkg.keywords.join(',')}</Tags>
+    <Categories>${pkg.categories.join(',')}</Categories>
+    <GalleryFlags>Public</GalleryFlags>
+    <Properties>
+      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${pkg.engines.vscode}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="${pkg.repository.url}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="${pkg.repository.url}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="${pkg.bugs.url}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="${pkg.homepage}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="${pkg.galleryBanner.color}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="${pkg.galleryBanner.theme}"/>
+      <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true"/>
+    </Properties>
+    <License>extension/LICENSE</License>
+    <Icon>extension/${pkg.icon}</Icon>
   </Metadata>
   <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
   <Dependencies/>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${pkg.icon}" Addressable="true"/>
   </Assets>
 </PackageManifest>
 `)
