@@ -304,6 +304,14 @@ function tokens(c) {
   })
   return [
     rule('Keyword', ['keyword', 'storage', 'variable.language', 'punctuation.definition.keyword'], c.accent),
+    rule('Modifier, such as final and public', ['storage.modifier'], c.lavender),
+    // Grammars call these modifiers too, but they read as keywords.
+    rule('Keyword named as a modifier', [
+      'storage.modifier.extends', 'storage.modifier.implements', 'storage.modifier.permits', 'storage.modifier.global',
+      'storage.modifier.import', 'storage.modifier.package', 'storage.modifier.const', 'storage.modifier.where',
+      'meta.class.identifier.java storage.modifier.java', 'meta.record.header.java storage.modifier.java',
+      'meta.import.java storage.modifier.java',
+    ], c.accent),
     rule('Operator', ['keyword.operator'], c.text),
     rule('Word operator', [
       'keyword.operator.new', 'keyword.operator.expression', 'keyword.operator.logical.python',
