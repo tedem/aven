@@ -2,7 +2,7 @@
   "name": "aven",
   "displayName": "Aven",
   "description": "A quiet aqua theme with light and dark modes.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "publisher": "tedem",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/tedem/aven.git", "directory": "vscode" },
