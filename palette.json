@@ -17,6 +17,7 @@
     "yellow": "#8a5d00",
     "blue": "#2864a8",
     "purple": "#8a4799",
+    "lavender": "#5a58b5",
     "tones": ["#08776a", "#2a9d8b", "#5cc4b2", "#97dccf", "#cdeee7"],
     "ansi": {
       "black": "#222928", "red": "#b9342e", "green": "#3b7a25", "yellow": "#8a5d00",
@@ -43,6 +44,7 @@
     "yellow": "#ecc77a",
     "blue": "#8fc1ee",
     "purple": "#d3a9e0",
+    "lavender": "#b0b2f7",
     "tones": ["#7fe0cc", "#5bb5a4", "#3f877a", "#2a5c54", "#1d3b36"],
     "ansi": {
       "black": "#121414", "red": "#d0574f", "green": "#548b42", "yellow": "#ecc77a",

@@ -38,7 +38,7 @@ test('every color is a six-digit hex value', () => {
 
 test('text is readable where it is shown', () => {
   for (const [name, mode] of modes) {
-    for (const color of ['text', 'muted', 'accent', 'red', 'green', 'yellow', 'blue', 'purple']) {
+    for (const color of ['text', 'muted', 'accent', 'red', 'green', 'yellow', 'blue', 'purple', 'lavender']) {
       for (const surface of ['background', 'surface', 'line']) {
         const ratio = contrast(mode[color], mode[surface])
         assert.ok(ratio >= 4.5, `${name}: ${color} on ${surface} is ${ratio.toFixed(2)}, below 4.5`)

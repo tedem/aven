@@ -292,6 +292,34 @@
       }
     },
     {
+      "name": "Modifier, such as final and public",
+      "scope": [
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#5a58b5"
+      }
+    },
+    {
+      "name": "Keyword named as a modifier",
+      "scope": [
+        "storage.modifier.extends",
+        "storage.modifier.implements",
+        "storage.modifier.permits",
+        "storage.modifier.global",
+        "storage.modifier.import",
+        "storage.modifier.package",
+        "storage.modifier.const",
+        "storage.modifier.where",
+        "meta.class.identifier.java storage.modifier.java",
+        "meta.record.header.java storage.modifier.java",
+        "meta.import.java storage.modifier.java"
+      ],
+      "settings": {
+        "foreground": "#08776a"
+      }
+    },
+    {
       "name": "Operator",
       "scope": [
         "keyword.operator"

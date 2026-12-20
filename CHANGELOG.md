@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Visual Studio Code: modifiers, such as `final`, `public` and `static`, have a color of their own, lavender.
+
 ### Fixed
 
 - Dark mode: white text on red, green and blue labels in the terminal, such as INFO and SUCCESS in Laravel, can be read.
