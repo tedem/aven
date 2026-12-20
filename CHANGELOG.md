@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A new palette, light and dark: a slate background instead of near black, softer text, and colors of the same strength.
 - Apple Terminal: the prompt and the welcome line use the same tones as the editor in Visual Studio Code.
+- Apple Terminal: windows open with 118 columns and 24 rows, a 16:9 shape.
 - Visual Studio Code: variables are coral, constants and numbers orange, and modifiers, such as `final` and `public`, purple.
 - Visual Studio Code: the editor, the side bar, the tabs and the panel share one background.
 
