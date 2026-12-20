@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Dark mode: white text on red, green and blue labels in the terminal, such as INFO and SUCCESS in Laravel, can be read.
+
 ## [0.2.1] - 2026-12-20
 
 ### Fixed
