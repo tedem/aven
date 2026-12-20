@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.md diff=markdown
+
+# Written by build.mjs
+/apple-terminal/*.terminal linguist-generated
+/apple-terminal/tones.zsh linguist-generated
+/vscode/themes/*.json linguist-generated
+
+*.png binary

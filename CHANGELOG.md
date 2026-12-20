@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Apple Terminal: the Aven Light and Aven Dark profiles, which follow the appearance of macOS at once, in open windows too.
+- Apple Terminal: a zsh prompt with the folder, the Git branch, the number of changed files, how long a slow command took and the exit code of a failed one.
+- Apple Terminal: `gs` for a short Git status, `gl` for the latest commits, `p` to go to a project, and `↑` to search earlier commands by what is typed.
+- Apple Terminal: messages in English and Turkish, by the language of the shell.
+- Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.
+- Visual Studio Code: the Aven Light and Aven Dark color themes.
+
+[Unreleased]: https://github.com/tedem/aven/commits/main

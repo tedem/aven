@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+
+const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
+const json = (file) => JSON.parse(read(file))
+const root = new URL('..', import.meta.url)
+
+const palette = json('palette.json')
+const modes = Object.entries(palette)
+
+// Contrast as WCAG 2 defines it.
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrast = (a, b) => {
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+  return (light + 0.05) / (dark + 0.05)
+}
+
+test('both modes name the same colors', () => {
+  const names = (mode) => [...Object.keys(mode), ...Object.keys(mode.ansi)].sort()
+  assert.deepEqual(names(palette.light), names(palette.dark))
+})
+
+test('every color is a six-digit hex value', () => {
+  for (const [, mode] of modes) {
+    const { ansi, tones, ...colors } = mode
+    for (const value of [...Object.values(colors), ...Object.values(ansi), ...tones]) {
+      assert.match(value, /^#[0-9a-f]{6}$/)
+    }
+  }
+})
+
+test('text is readable where it is shown', () => {
+  for (const [name, mode] of modes) {
+    for (const color of ['text', 'muted', 'accent', 'red', 'green', 'yellow', 'blue', 'purple']) {
+      for (const surface of ['background', 'surface', 'line']) {
+        const ratio = contrast(mode[color], mode[surface])
+        assert.ok(ratio >= 4.5, `${name}: ${color} on ${surface} is ${ratio.toFixed(2)}, below 4.5`)
+      }
+    }
+  }
+})
+
+test('VS Code lists the themes that are built', () => {
+  const { contributes, version } = json('vscode/package.json')
+  for (const { label, path } of contributes.themes) {
+    assert.equal(json(`vscode/${path}`).name, label)
+  }
+  assert.equal(version, json('package.json').version)
+})
+
+for (const [shell, files] of [
+  ['bash', ['apple-terminal/install.sh', 'apple-terminal/uninstall.sh']],
+  ['zsh', ['apple-terminal/terminal.zsh', 'apple-terminal/tones.zsh']],
+]) {
+  const missing = spawnSync(shell, ['-c', 'true']).error
+  for (const file of files) {
+    test(`${shell} can read ${file}`, { skip: missing && `${shell} is not installed` }, () => {
+      const { status, stderr } = spawnSync(shell, ['-n', file], { cwd: root, encoding: 'utf8' })
+      assert.equal(status, 0, stderr)
+    })
+  }
+}
+
+test('Swift files compile', { skip: process.platform !== 'darwin' && 'needs macOS' }, () => {
+  for (const file of ['apple-terminal/aven.swift', 'apple-terminal/profile.swift']) {
+    const { status, stderr } = spawnSync('swiftc', ['-typecheck', file], { cwd: root, encoding: 'utf8' })
+    assert.equal(status, 0, stderr)
+  }
+})
