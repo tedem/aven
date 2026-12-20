@@ -11,16 +11,13 @@ A quiet aqua theme with light and dark modes. Every app gets its colors from one
 
 Windows Terminal is a different app and is not supported yet.
 
-```bash
-git clone https://github.com/tedem/aven.git
-cd aven
-```
-
 ## Apple Terminal
 
 You need [Homebrew](https://brew.sh), the [JetBrains Mono](https://www.jetbrains.com/lp/mono/) font and zsh, the default shell in macOS. With the Command Line Tools (`xcode-select --install`) the colors follow macOS at once; without them they change at the next prompt.
 
 ```bash
+git clone https://github.com/tedem/aven.git
+cd aven
 ./apple-terminal/install.sh
 ```
 
@@ -55,21 +52,24 @@ To go back to your previous profile and prompt:
 
 ## Visual Studio Code
 
-Install [Aven from the Marketplace](https://marketplace.visualstudio.com/items?itemName=tedem.aven), or search for "Aven" in the Extensions view. From a terminal:
+1. Open the Extensions view (`Cmd+Shift+X`, or `Ctrl+Shift+X` on Windows and Linux), search for `tedem.aven` and choose **Install**. It is also [in the Marketplace](https://marketplace.visualstudio.com/items?itemName=tedem.aven).
+2. Run **Preferences: Color Theme** from the Command Palette and choose **Aven Light** or **Aven Dark**.
+
+Or install it from a terminal:
 
 ```bash
 code --install-extension tedem.aven
 ```
 
-The same package, `aven.vsix`, is in each [release](https://github.com/tedem/aven/releases/latest).
-
-Then follow the system appearance in your settings:
+To switch between light and dark with the system, add this to your settings:
 
 ```json
 "window.autoDetectColorScheme": true,
 "workbench.preferredLightColorTheme": "Aven Light",
 "workbench.preferredDarkColorTheme": "Aven Dark"
 ```
+
+To install without the Marketplace, download `aven.vsix` from the [latest release](https://github.com/tedem/aven/releases/latest) and run `code --install-extension aven.vsix` in the folder it is in.
 
 ## Change a color
 
