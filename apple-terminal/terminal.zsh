@@ -160,16 +160,18 @@ function gs {
 # gl [count]: latest commits, one line each. 20 by default.
 function gl {
   local limit=${1:-20} log line hash refs subject age tail
-  local -a fields
-  local -i room seconds
+  local -a lines fields ages
+  local -i room seconds width=0 i
   if [[ $limit != <1-> ]]; then
     print -u2 -r -- $_aven_text[usage]
     return 1
   fi
   log=$(command git log -$limit --format='%h%x1f%ct%x1f%D%x1f%s') || return
-  for line in ${(f)log}; do
+  lines=(${(f)log})
+
+  # The times first: They stand in a column of their own, as wide as the longest.
+  for line in $lines; do
     fields=("${(@ps:\x1f:)line}")
-    hash=$fields[1] refs=${fields[3]#HEAD -> } subject=${(V)fields[4]}
     (( seconds = EPOCHSECONDS - fields[2] ))
     if   (( seconds < 60 ));       then age=$_aven_text[now]
     elif (( seconds < 3600 ));     then age="$(( seconds / 60 ))$_aven_text[ago_minute]"
@@ -179,12 +181,19 @@ function gl {
     elif (( seconds < 31536000 )); then age="$(( seconds / 2592000 ))$_aven_text[ago_month]"
     else age="$(( seconds / 31536000 ))$_aven_text[ago_year]"
     fi
+    ages+=("$age")
+    (( ${#age} > width )) && width=${#age}
+  done
+
+  for (( i = 1; i <= $#lines; i++ )); do
+    fields=("${(@ps:\x1f:)lines[i]}")
+    hash=$fields[1] refs=${fields[3]#HEAD -> } subject=${(V)fields[4]} age=${(l:width:)ages[i]}
     # Shorten long subjects so every commit stays on one line.
     (( room = COLUMNS - ${#hash} - ${#age} - ${#refs} - 6 ))
     (( room >= 20 && ${(m)#subject} > room )) && subject="${subject[1,room-1]}…"
     tail=''
     [[ -n $refs ]] && tail=$'  \e[36m'"$refs"$'\e[0m'
-    print -r -- $'\e[93m'"$hash"$'\e[0m '"$subject"$'  \e[90m'"$age"$'\e[0m'"$tail"
+    print -r -- $'\e[93m'"$hash"$'\e[0m  \e[90m'"$age"$'\e[0m  '"$subject$tail"
   done
 }
 

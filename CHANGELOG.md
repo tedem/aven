@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Apple Terminal: `gl` shows the time of each commit in a column of its own, before the subject, so the two no longer run together.
+
 ## [0.4.0] - 2026-12-20
 
 ### Changed
