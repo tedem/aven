@@ -1,4 +1,5 @@
-// Git hooks and commit message rules. CONTRIBUTING.md explains them.
+// Git hooks and commit message rules, all run by Solo: https://github.com/tedem/solo#configure.
+// CONTRIBUTING.md explains them.
 import { defineConfig } from '@tedem/solo';
 
 export default defineConfig({
@@ -6,7 +7,6 @@ export default defineConfig({
     style: 'strict',
     rules: {
       // What each kind of file is in this project. The app is what people see and install.
-      // The files a release changes are build files, such as `package.json`.
       'type-fits-files': [
         2,
         'always',
@@ -37,13 +37,18 @@ export default defineConfig({
   fileSize: '1 MB',
   lockfile: true,
   author: true,
-  branch: true,
+  branch: { words: 5 },
+  // One writing style in the lines a commit adds to Markdown and text files.
+  text: { style: 'strict' },
 
   // Before each push.
   prePush: ['npm run check', 'npm test'],
+  // Straight to main is fine; its history stays.
   protect: { direct: true },
   history: true,
-  tags: true,
+  tags: { name: true, keep: true, commit: true, verify: true },
+  release: { verbs: true },
 
-  agents: true,
+  // Written on this computer only. With `limits`, agents leave pushing to a person.
+  agents: { limits: true },
 });
