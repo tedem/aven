@@ -1,4 +1,4 @@
-# Aven for zsh: prompt, welcome line and shortcuts. Sourced by the last line of ~/.zshrc.
+# Aven for zsh: prompt, welcome line, and shortcuts. Sourced by the last line of ~/.zshrc.
 # Runs in Apple Terminal only; other terminals are left alone.
 [[ -o interactive && $TERM_PROGRAM == Apple_Terminal && $TERM != dumb ]] || return 0
 
@@ -30,9 +30,9 @@ else
 fi
 
 # --- Light and dark -----------------------------------------------------------
-# The aven helper switches profiles as soon as macOS does. If it is not running,
+# The aven helper switches profiles as soon as macOS does. If it isn't running,
 # the check below switches at the next prompt. Nothing happens when the default
-# profile is not an Aven one.
+# profile isn't an Aven one.
 
 typeset -g _aven_mode=''
 
@@ -94,7 +94,7 @@ _aven_precmd() {
     # A blank line separates commands, except on a freshly cleared screen.
     (( _aven_cleared )) || print
   else
-    # Empty Enter: do not repeat the previous command's error.
+    # Empty Enter: Don't repeat the previous command's error.
     code=0
   fi
   _aven_started=0
@@ -136,7 +136,7 @@ alias ls='ls -Gp'
 
 # --- Git shortcuts ------------------------------------------------------------
 
-# gs: branch, distance from upstream and changed files.
+# gs: branch, distance from upstream, and changed files.
 function gs {
   local branch upstream changes
   local -a counts
@@ -239,7 +239,7 @@ bindkey '^[[B' down-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
 # --- Welcome line -------------------------------------------------------------
-# Five aqua tones, your name and the date. The tones are drawn as filled cells.
+# Five aqua tones, your name, and the date. The tones are drawn as filled cells.
 
 _aven_welcome() {
   local -a tones days months
