@@ -123,7 +123,7 @@ _aven_precmd() {
   RPROMPT=$right
 }
 
-PROMPT2="%F{8}…%f "
+PROMPT2="%F{8}...%f "
 
 # Runs before other precmd hooks can change $?.
 add-zsh-hook preexec _aven_preexec
@@ -190,7 +190,7 @@ function gl {
     hash=$fields[1] refs=${fields[3]#HEAD -> } subject=${(V)fields[4]} age=${(l:width:)ages[i]}
     # Shorten long subjects so every commit stays on one line.
     (( room = COLUMNS - ${#hash} - ${#age} - ${#refs} - 6 ))
-    (( room >= 20 && ${(m)#subject} > room )) && subject="${subject[1,room-1]}…"
+    (( room >= 20 && ${(m)#subject} > room )) && subject="${subject[1,room-3]}..."
     tail=''
     [[ -n $refs ]] && tail=$'  \e[36m'"$refs"$'\e[0m'
     print -r -- $'\e[93m'"$hash"$'\e[0m  \e[90m'"$age"$'\e[0m  '"$subject$tail"

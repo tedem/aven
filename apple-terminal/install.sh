@@ -63,7 +63,7 @@ for name in "Aven Dark" "Aven Light"; do
     has_profile "$name" && break
     sleep 0.2
   done
-  has_profile "$name" || { echo "Could not import the Terminal profile: $name" >&2; exit 1; }
+  has_profile "$name" || { echo "Couldn't import the Terminal profile: $name" >&2; exit 1; }
 done
 
 previous="$(defaults read "$DOMAIN" "Default Window Settings" 2>/dev/null || echo Basic)"
