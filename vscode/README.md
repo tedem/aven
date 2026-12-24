@@ -2,7 +2,7 @@
 
 A quiet aqua theme with light and dark modes.
 
-![Aven: two terminal windows with the colors of the theme, one light and one dark, on five tones of aqua.](https://raw.githubusercontent.com/tedem/aven/main/.github/assets/banner.png)
+![Aven: A quiet aqua theme for VS Code and Apple Terminal. A window with lines of code, light on its left half and dark on its right, above the label "light and dark"](https://raw.githubusercontent.com/tedem/aven/main/.github/assets/banner.png)
 
 Choose **Aven Light** or **Aven Dark** under **Preferences: Color Theme**. To follow the system appearance, add this to your settings:
 
