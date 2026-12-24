@@ -1,12 +1,12 @@
 // Git hooks and commit message rules. CONTRIBUTING.md explains them.
-import { defineConfig } from '@tedem/limon';
+import { defineConfig } from '@tedem/solo';
 
 export default defineConfig({
   commitMessage: {
     style: 'strict',
     rules: {
       // What each kind of file is in this project. The app is what people see and install.
-      // The files a release changes are build files, so its commit is `build: release x.y.z`.
+      // The files a release changes are build files, such as `package.json`.
       'type-fits-files': [
         2,
         'always',

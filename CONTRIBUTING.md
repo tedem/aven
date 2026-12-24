@@ -8,7 +8,7 @@ You need [Node.js](https://nodejs.org) 22.22.1 or newer, and Git. The Apple Term
 npm install
 ```
 
-`npm install` also sets up the Git hooks, which run [Limon](https://github.com/tedem/limon):
+`npm install` also sets up the Git hooks, which run [Solo](https://github.com/tedem/solo):
 
 - **pre-commit:** looks for secrets, conflict markers, whitespace errors, large files, a wrong author's address, a lock file that does not fit and a branch name of another form.
 - **commit-msg:** checks the message.
@@ -61,7 +61,7 @@ backup/                  Copies of your own settings, made by install.sh; not in
 
 1. Make a folder with the full name of the app.
 2. Add the files to write to `outputs` in `build.mjs`, with colors from `palette.json`.
-3. Add the folder to `app` under `type-fits-files` in `limon.config.js`.
+3. Add the folder to `app` under `type-fits-files` in `solo.config.js`.
 4. Add the app to the table in `README.md`, with how to install it, and to `CHANGELOG.md`.
 
 ### Try a change in Terminal
@@ -70,7 +70,7 @@ Scripts that talk to Terminal have to run inside a Terminal window; from another
 
 ## Commit messages
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/), and Limon checks them with its `strict` style.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/), and Solo checks them with its `strict` style.
 
 ```text
 type: subject
@@ -90,7 +90,7 @@ Optional body: why the change was made, wrapped at 72 characters.
 To check a message before committing, name the files of the commit:
 
 ```bash
-echo "fix: raise contrast of muted text" | COMMIT_FILES="palette.json" npx --no limon commit-msg
+echo "fix: raise contrast of muted text" | COMMIT_FILES="palette.json" npx --no solo commit-msg
 ```
 
 ### Types
@@ -104,9 +104,9 @@ echo "fix: raise contrast of muted text" | COMMIT_FILES="palette.json" npx --no 
 | `docs`     | Markdown and comments only                                            |
 | `test`     | Tests only                                                            |
 | `style`    | Formatting of the code only, never the look of the theme              |
-| `build`    | Releases, dependencies and `package.json`                             |
+| `build`    | Dependencies and `package.json`                                       |
 | `ci`       | Automation                                                            |
-| `chore`    | Anything else: Limon's settings, images, templates, the license       |
+| `chore`    | Anything else: Solo's settings, images, templates, the license       |
 
 ### Choosing the type
 
@@ -117,14 +117,14 @@ The type follows what the change does, not which file it touches. Ask, in this o
 3. Is it the same behavior, only faster? `perf`
 4. Is it the same behavior, in different code? `refactor`
 5. Is it only documentation, only tests, only formatting? `docs`, `test`, `style`
-6. Is it a release, a dependency or the automation? `build`, `ci`
+6. Is it a dependency or the automation? `build`, `ci`
 7. Nothing above? `chore`
 
 A color changed for taste is a `feat`; one changed because it could not be read is a `fix`. When a change does two things, make two commits.
 
 ## Releases
 
-Each release is a signed tag named after the version (`v0.2.0`) on the commit `build: release 0.2.0`. That commit changes only these files:
+Each release is a signed tag named after the version (`v0.2.0`) on the commit `chore: release 0.2.0`. That commit changes only these files:
 
 - `package.json`, `package-lock.json` and `vscode/package.json`: `version`
 - `CHANGELOG.md`: the entries under "Unreleased" move under the new version with its date, and the links at the end follow
@@ -135,10 +135,10 @@ Each release is a signed tag named after the version (`v0.2.0`) on the commit `b
 | minor   | A feature                                                            |
 | patch   | Only changes and fixes                                               |
 
-`npx limon release` shows the next version and the message of the tag, such as `Features and fixes`; the first one is `Initial release`.
+`npx solo release` shows the next version and the message of the tag, such as `Release 0.2.0`.
 
 ```bash
-git tag -s v0.2.0 -m "Features and fixes"
+git tag -s v0.2.0 -m "Release 0.2.0"
 git push origin main v0.2.0
 npm run build
 gh release create v0.2.0 vscode/aven.vsix --verify-tag --title "v0.2.0" --notes-file notes.md
