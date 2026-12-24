@@ -17,12 +17,12 @@
     "check": "node build.mjs --check",
     "test": "node --test",
     "images": "node .github/assets/source/banner.mjs",
-    "prepare": "limon install"
+    "prepare": "solo install"
   },
   "engines": {
     "node": ">=22.22.1"
   },
   "devDependencies": {
-    "@tedem/limon": "^0.3.0"
+    "@tedem/solo": "^0.3.0"
   }
 }
