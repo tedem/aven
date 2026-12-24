@@ -1,5 +1,5 @@
 name: Something looks or works wrong
-description: A color that is hard to read, or a command or script that fails.
+description: A color that is hard to read, or a command or script that fails
 labels: [bug]
 body:
   - type: dropdown
@@ -38,5 +38,5 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Aven, macOS or your system, and the app.
+      description: Aven, your system, and the app
       placeholder: Aven 0.1.0, macOS 27.3, VS Code 1.130
