@@ -1,5 +1,5 @@
 name: Aven for another app
-description: Ask for the theme in an app it does not support yet.
+description: Ask for the theme in an app it doesn't support yet
 labels: [enhancement]
 body:
   - type: input
@@ -13,4 +13,4 @@ body:
     id: docs
     attributes:
       label: How its themes are made
-      description: A link to the documentation, if there is one.
+      description: A link to the documentation, if there is one
