@@ -16,31 +16,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A new palette, light and dark: a slate background instead of near black, softer text, and colors of the same strength.
-- Apple Terminal: the prompt and the welcome line use the same tones as the editor in Visual Studio Code.
-- Apple Terminal: windows open with 118 columns and 24 rows, a 16:9 shape.
-- Visual Studio Code: variables are coral, constants and numbers orange, and modifiers, such as `final` and `public`, purple.
-- Visual Studio Code: the editor, the side bar, the tabs and the panel share one background.
+- Apple Terminal: The prompt and the welcome line use the same tones as the editor in Visual Studio Code.
+- Apple Terminal: Windows open with 118 columns and 24 rows, a 16:9 shape.
+- Visual Studio Code: Variables are coral, constants and numbers orange, and modifiers, such as `final` and `public`, purple.
+- Visual Studio Code: The editor, the side bar, the tabs, and the panel share one background.
 
 ### Fixed
 
-- Light mode: black text on yellow labels in the terminal, such as WARN in Laravel, can be read.
+- Light mode: Black text on yellow labels in the terminal, such as WARN in Laravel, can be read.
 
 ## [0.3.0] - 2026-12-20
 
 ### Added
 
-- Visual Studio Code: modifiers, such as `final`, `public` and `static`, have a color of their own, lavender.
+- Visual Studio Code: Modifiers, such as `final`, `public`, and `static`, have a color of their own, lavender.
 
 ### Fixed
 
-- Dark mode: white text on red, green and blue labels in the terminal, such as INFO and SUCCESS in Laravel, can be read.
+- Dark mode: White text on red, green, and blue labels in the terminal, such as INFO and SUCCESS in Laravel, can be read.
 
 ## [0.2.1] - 2026-12-20
 
 ### Fixed
 
-- Visual Studio Code: the line between a button and its arrow, such as Disable in the Extensions view, can be seen.
-- Visual Studio Code: buttons in toolbars, search options, the status bar and dragged files turn aqua, not the gray and blue of the default theme.
+- Visual Studio Code: The line between a button and its arrow, such as Disable in the Extensions view, can be seen.
+- Visual Studio Code: Buttons in toolbars, search options, the status bar, and dragged files turn aqua, not the gray and blue of the default theme.
 
 ## [0.2.0] - 2026-12-20
 
@@ -53,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Apple Terminal: the Aven Light and Aven Dark profiles, which follow the appearance of macOS at once, in open windows too.
-- Apple Terminal: a zsh prompt with the folder, the Git branch, the number of changed files, how long a slow command took and the exit code of a failed one.
+- Apple Terminal: a zsh prompt with the folder, the Git branch, the number of changed files, how long a slow command took, and the exit code of a failed one.
 - Apple Terminal: `gs` for a short Git status, `gl` for the latest commits, `p` to go to a project, and `↑` to search earlier commands by what is typed.
 - Apple Terminal: messages in English and Turkish, by the language of the shell.
 - Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.

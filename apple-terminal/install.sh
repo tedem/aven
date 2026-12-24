@@ -16,7 +16,7 @@ has_profile() {
   defaults export "$DOMAIN" - | plutil -extract "Window Settings.$1" xml1 -o /dev/null - >/dev/null 2>&1
 }
 
-# Writing defaults is not enough while Terminal is open; tell the running app too.
+# Writing defaults isn't enough while Terminal is open; tell the running app too.
 set_default() {
   defaults write com.apple.Terminal "Default Window Settings" -string "$1"
   defaults write com.apple.Terminal "Startup Window Settings" -string "$1"
@@ -50,7 +50,7 @@ if grep -qxF "$LINE" "$ZSHRC"; then
 else
   saved="$BACKUP/zshrc-$(date +%Y%m%d-%H%M%S)"
   cp -p "$ZSHRC" "$saved"
-  # Do not glue the new line to a last line without a newline.
+  # Don't glue the new line to a last line without a newline.
   [[ -s "$ZSHRC" && -n "$(tail -c 1 "$ZSHRC")" ]] && echo >> "$ZSHRC"
   printf '%s\n' "$LINE" >> "$ZSHRC"
   echo ".zshrc updated, backup: $saved"

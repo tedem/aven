@@ -8,7 +8,7 @@ ZSHRC="$HOME/.zshrc"
 BACKUP="$ROOT/../backup"
 LINE="[[ -r \"$ROOT/terminal.zsh\" ]] && source \"$ROOT/terminal.zsh\""
 
-# Writing defaults is not enough while Terminal is open; tell the running app too.
+# Writing defaults isn't enough while Terminal is open; tell the running app too.
 set_default() {
   defaults write com.apple.Terminal "Default Window Settings" -string "$1"
   defaults write com.apple.Terminal "Startup Window Settings" -string "$1"
