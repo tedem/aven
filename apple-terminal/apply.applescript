@@ -1,5 +1,5 @@
 -- Moves every Aven tab and the default profile to the given profile.
--- Does nothing when the default profile is not an Aven one.
+-- Does nothing when the default profile isn't an Aven one.
 on run {wantedName}
   tell application "Terminal"
     if name of default settings is not in {"Aven Light", "Aven Dark"} then return
