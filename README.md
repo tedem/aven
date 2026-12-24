@@ -1,6 +1,6 @@
 # Aven
 
-![Aven: a quiet aqua theme, light and dark, for Apple Terminal and VS Code. Two terminal windows, one light and one dark, show an aqua prompt, a short Git status, and a mistyped command in red.](.github/assets/banner.png)
+![Aven: A quiet aqua theme for VS Code and Apple Terminal. A window with lines of code, light on its left half and dark on its right, above the label "light and dark"](.github/assets/banner.png)
 
 A quiet aqua theme with light and dark modes. Every app gets its colors from one file, [`palette.json`](palette.json).
 
