@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+### Changed
+
+- Apple Terminal: Shortened subjects in `gl` and the prompt after an unfinished line show three periods instead of the single ellipsis character.
+- Visual Studio Code: The extension has a new icon, an A made of a light strip folded over a dark one.
+
 ### Fixed
 
 - Apple Terminal: `gl` shows the time of each commit in a column of its own, before the subject, so the two no longer run together.
@@ -59,7 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Apple Terminal: `install.sh`, which keeps a copy of what it changes, and `uninstall.sh`, which goes back to the profile from before.
 - Visual Studio Code: the Aven Light and Aven Dark color themes.
 
-[Unreleased]: https://github.com/tedem/aven/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/tedem/aven/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/tedem/aven/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/tedem/aven/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/tedem/aven/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/tedem/aven/compare/v0.2.0...v0.2.1
