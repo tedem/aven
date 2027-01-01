@@ -80,6 +80,18 @@ test('the line in a split button shows on both kinds of button', () => {
   }
 })
 
+test('a highlighted item in the status bar can be read', () => {
+  for (const mode of ['light', 'dark']) {
+    const { colors } = json(`vscode/themes/aven-${mode}.json`)
+    for (const state of ['prominent', 'prominentHover']) {
+      const [text, background] = ['Foreground', 'Background'].map((part) => colors[`statusBarItem.${state}${part}`])
+      assert.ok(text && background, `${mode}: ${state} has no color, so VS Code puts its own there`)
+      const ratio = contrast(text, background)
+      assert.ok(ratio >= 4.5, `${mode}: ${state} is ${ratio.toFixed(2)}, below 4.5`)
+    }
+  }
+})
+
 test('VS Code lists the themes that are built', () => {
   const { contributes, version } = json('vscode/package.json')
   for (const { label, path } of contributes.themes) {
