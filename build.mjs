@@ -137,7 +137,10 @@ function workbench(c) {
     'statusBar.noFolderBackground': c.background,
     'statusBar.debuggingBackground': c.selection,
     'statusBar.debuggingForeground': c.text,
-    'statusBarItem.hoverBackground': c.selection,
+    // Softer than the selection: A joined item next to the one under the pointer gets it too,
+    // and keeps its muted text.
+    'statusBarItem.hoverBackground': mix(c.background, c.selection, 0.5),
+    'statusBarItem.hoverForeground': c.text,
     'statusBarItem.activeBackground': c.cursor + '4d',
     'statusBarItem.compactHoverBackground': c.cursor + '33',
     'statusBarItem.prominentBackground': c.selection,

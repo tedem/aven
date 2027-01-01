@@ -21,6 +21,15 @@ const contrast = (a, b) => {
   const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
   return (light + 0.05) / (dark + 0.05)
 }
+// What a color with an alpha, such as #51cab533, looks like on another.
+const layer = (top, base) => {
+  const alpha = parseInt(top.slice(7), 16) / 255
+  const parts = [1, 3, 5].map((i) => {
+    const [a, b] = [top, base].map((color) => parseInt(color.slice(i, i + 2), 16))
+    return Math.round(b + (a - b) * alpha).toString(16).padStart(2, '0')
+  })
+  return `#${parts.join('')}`
+}
 
 test('both modes name the same colors', () => {
   const names = (mode) => [...Object.keys(mode), ...Object.keys(mode.ansi)].sort()
@@ -88,6 +97,26 @@ test('a highlighted item in the status bar can be read', () => {
       assert.ok(text && background, `${mode}: ${state} has no color, so VS Code puts its own there`)
       const ratio = contrast(text, background)
       assert.ok(ratio >= 4.5, `${mode}: ${state} is ${ratio.toFixed(2)}, below 4.5`)
+    }
+  }
+})
+
+test('items in the status bar can be read while the pointer is on them', () => {
+  for (const mode of ['light', 'dark']) {
+    const { colors } = json(`vscode/themes/aven-${mode}.json`)
+    const background = colors['statusBarItem.hoverBackground']
+    const text = colors['statusBarItem.hoverForeground']
+    assert.ok(text, `${mode}: no color for the text, so VS Code keeps the muted one`)
+    // Joined items, such as the branch and its sync button, light up together: The one under the
+    // pointer gets a second color on top, and the one next to it keeps the text of the bar.
+    const joined = layer(colors['statusBarItem.compactHoverBackground'], background)
+    for (const [name, front, back] of [
+      ['an item', text, background],
+      ['a joined item', text, joined],
+      ['the item next to it', colors['statusBar.foreground'], background],
+    ]) {
+      const ratio = contrast(front, back)
+      assert.ok(ratio >= 4.5, `${mode}: ${name} is ${ratio.toFixed(2)}, below 4.5`)
     }
   }
 })
